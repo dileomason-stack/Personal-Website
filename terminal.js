@@ -71,7 +71,7 @@ and learn whatever skills they need. Open to internships and co-ops.`,
   three.js           the 3D bedroom in the intro
   GSAP + Lenis       scroll and motion
   View Transitions   case studies opening out of their cards
-  a JS port of my iOS app’s reminder parser (295/295 tests)
+  a JS port of my iOS app’s reminder parser (818 tests pass in the app)
 Built with Claude Code. Source: ${link('https://github.com/dileomason-stack/Personal-Website', 'github.com/dileomason-stack/Personal-Website')}`,
   // The ones help doesn't list
   sudo: async (args) => {

@@ -32,6 +32,7 @@ if (!intro.classList.contains('done')) {
 }
 (window.fontsReady || document.fonts.ready).then(() => ScrollTrigger.refresh());
 $('#more-experience')?.addEventListener('toggle', () => ScrollTrigger.refresh());
+$('#more-projects')?.addEventListener('toggle', () => ScrollTrigger.refresh());
 
 // ---------- Nav: reading progress, and an ink pill that slides to the active section ----------
 gsap.to('.bar-progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });

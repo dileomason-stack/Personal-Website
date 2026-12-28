@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAJ crown in 3D</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #f5f4f0; color: #1a1a1a; font: 400 15px/1.3 'DM Sans', system-ui, sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  #stage { position: relative; flex: 1; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #msg { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: #6b685f; }
+  #names { position: absolute; inset: 0; pointer-events: none; }
+  #names button { position: absolute; transform: translateX(-50%); pointer-events: auto; font-weight: 500; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; padding: 12px 16px max(16px, env(safe-area-inset-bottom)); }
+  .set { display: flex; background: #fff; border: 1px solid #e4e2dc; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .set[hidden] { display: none; }
+  button { font: inherit; border: 0; background: none; color: inherit; padding: 0 14px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+  button[aria-pressed="true"] { background: #1a1a1a; color: #fff; }
+  button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: -4px; }
+  button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+  @media (max-width: 600px) { button { padding: 0 11px; font-size: 14px; } .bar { padding-inline: 10px; gap: 8px; } }
+  #stage { container-type: size; }
+  #poster { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; object-fit: contain; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh);   /* edges fade out, so the picture has no visible box */
+    -webkit-mask: linear-gradient(to top, transparent, #000 9%), linear-gradient(to right, transparent, #000 9% 91%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  #start { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1a1a1a; color: #fff; padding: 0 24px; }
+  .wait .bar { visibility: hidden; }
+  [data-crown]:not(.auto) #poster, [data-crown]:not(.auto) #start, [data-ready] #start, .plain #start { display: none; }
+  .auto:not([data-ready]) canvas, .auto:not([data-ready]) .bar { visibility: hidden; }   /* opening by itself: keep the picture until everything is there, then fade */
+  .auto #poster { transition: opacity 0.5s, visibility 0.5s; }
+  .auto[data-ready] #poster { opacity: 0; visibility: hidden; pointer-events: none; }
+</style>
+</head>
+<body data-files="" class="wait">
+<div id="stage">
+  <canvas id="c" aria-label="3D mannequin head with hair. Drag to turn it."></canvas>
+  <div id="names"></div>
+  <img id="poster" src="poster.webp" width="760" height="760" alt="Mannequin head wearing the TAJ crown">
+  <button id="start">View in 3D</button>
+  <div id="msg"></div>
+</div>
+<div class="bar">
+  <div class="set" id="shows" role="group" aria-label="What to show">
+    <button data-show="head">On the head</button><button data-show="crown">Crown only</button>
+  </div>
+  <div class="set" id="types" role="group" aria-label="Hair type">
+    <button data-type="straight">Straight</button><button data-type="wavy">Wavy</button><button data-type="curly">Curly</button><button data-type="all">Compare</button>
+  </div>
+  <div class="set" id="densities" role="group" aria-label="Hair density">
+    <button data-density="low">Low density</button><button data-density="medium">Medium</button><button data-density="high">High density</button><button data-density="all">Compare</button>
+  </div>
+  <div class="set" id="crowns" role="group" aria-label="Crown">
+    <button data-crown="off">Crown off</button><button data-crown="on">Crown on</button>
+  </div>
+  <div class="set" id="sizes" role="group" aria-label="Crown size">
+    <button data-size="full">Full size</button><button data-size="mini">Mini</button><button data-size="all">Compare</button>
+  </div>
+  <div class="set" id="views" role="group" aria-label="View">
+    <button data-view="part">Part</button><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button>
+  </div>
+  <div class="set" id="turns" role="group" aria-label="View of the crown" hidden>
+    <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="top">Top</button><button data-view="inside">Inside</button><button data-view="close">Logo</button>
+  </div>
+</div>
+<script type="module">
+  const start = document.getElementById('start'), msg = document.getElementById('msg');
+  const body = document.body, net = navigator.connection ?? {};
+  const open3d = async (auto) => {   // nothing 3D is downloaded before this
+    body.classList.toggle('auto', auto); start.disabled = true; start.textContent = 'Loading 3D…'; document.body.classList.remove('wait');
+    const early = document.createElement('link'); early.rel = 'preload'; early.as = 'fetch'; early.crossOrigin = 'anonymous'; early.href = 'crown-full.bin'; document.head.append(early);   // crown and script side by side
+    try { await (await import('./app.js')).loading; if (!body.dataset[auto ? 'ready' : 'crown']) throw 0; } catch { body.classList.remove('auto'); delete body.dataset.crown; body.classList.add('wait'); msg.textContent = ''; start.disabled = false; start.textContent = 'Could not load. Try again'; start.onclick = () => location.reload(); }
+  };
+  start.onclick = () => open3d(false);
+  // can this phone show it at all?
+  const able = () => { try { const gl = document.createElement('canvas').getContext('webgl2'); if (!gl || !window.DecompressionStream) return false; gl.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch { return false; } };
+  // how fast did this page's own files arrive? Megabits per second, or 0 if there is nothing to go by (everything came from the browser's memory)
+  const speed = (quiz) => {   // quiz: leave out the page itself (a slow reply from the store is not a slow connection) and only trust a decent amount of data
+    const seen = []; for (const w of new Set([window, parent])) try { seen.push(...(quiz ? [] : w.performance.getEntriesByType('navigation')), ...w.performance.getEntriesByType('resource')); } catch {}
+    let bytes = 0, time = 0, end = 0; for (const e of seen.filter((e) => e.transferSize > 8000 && e.responseEnd > e.responseStart && !/video|audio/.test(e.initiatorType)).sort((a, b) => a.responseStart - b.responseStart)) { bytes += e.transferSize; time += Math.max(0, e.responseEnd - Math.max(end, e.responseStart)); end = Math.max(end, e.responseEnd); }
+    return bytes > (quiz ? 40000 : 12000) ? bytes * 8 / 1000 / Math.max(time, 1) : 0;
+  };
+  const good = () => {
+    if (body.classList.contains('quiz')) { const m = speed(true); return !net.saveData && !/2g/.test(net.effectiveType ?? '') && !(m && m < 0.7); }   // the quiz is about the 3D: only hold back when it would really hurt   // iPhones do not tell us about the connection, so there the measured speed decides
+    if (net.saveData || /2g|3g/.test(net.effectiveType ?? '') || navigator.deviceMemory <= 2) return false;
+    let mbps = speed(); try { if (mbps) sessionStorage.taj3dSpeed = mbps; else mbps = +sessionStorage.taj3dSpeed || 0; } catch {}
+    return mbps ? mbps >= 2.4 : net.downlink >= 4;   // measured on her real site this reads about 40% low, so 2.4 is roughly a true 4
+  };
+  if (!able()) body.classList.add('plain');
+  else if (window !== parent) open3d(true);   // opened from the portfolio's button, so no need to ask again
+  else if (body.dataset.auto !== 'off') new IntersectionObserver(async (e, watch) => {   // only once someone scrolls to it, and after the rest of the page has loaded
+    if (!e.at(-1).isIntersecting) return; watch.disconnect();
+    const page = parent.document; if (page.readyState !== 'complete' && !body.classList.contains('quiz')) await new Promise((r) => parent.addEventListener('load', r, { once: true })); await new Promise((r) => setTimeout(r, 200));
+    if (body.classList.contains('quiz')) for (let n = 0; n < 25 && page.readyState !== 'complete' && !speed(true); n++) await new Promise((r) => setTimeout(r, 200));   // wait (5 s at most) until there is enough to judge by
+    if (start.disabled) return; if (good()) open3d(true); else start.textContent = 'View in 3D (about 1 MB)';
+  }, { threshold: 0.2 }).observe(document.getElementById('stage'));
+</script>
+</body>
+</html>

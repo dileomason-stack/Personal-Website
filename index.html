@@ -329,7 +329,7 @@ dd{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;font-variant-nu
 .more-proj .proj-grid{padding:0 18px 18px}
 @media(max-width:640px){.more-proj .proj-grid{padding:0 10px 10px}.more-proj .more-meta{display:none}}
 
-/* Bouquet builder pop-up (Lucky Stem's own builder, shown in a frame) */
+/* 3D pop-up (Lucky Stem's bouquet builder or the TAJ crown, shown in a frame) */
 html.builder-is-open{overflow:hidden}
 .builder-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:3vh 3vw;background:#121a19b3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
 .builder-modal[hidden]{display:none}
@@ -1174,24 +1174,37 @@ footer a{text-decoration:none}
 <section class="projects" id="projects">
   <div class="head reveal">
     <div><p class="num mo">02 / Projects</p><h3 class="display">THINGS I’VE<br>SHIPPED.</h3></div>
-    <p class="body">Side projects I’ve designed, built with AI coding tools, and put live on the internet. More on my GitHub.</p>
+    <p class="body">Client work and side projects I’ve designed, built with AI coding tools, and put live on the internet. More on my GitHub.</p>
   </div>
   <div class="proj-grid single">
     <article class="proj reveal" id="luckystem">
-      <div class="shot"><video class="demo" src="luckystem-demo.mp4" data-start="1.8" poster="luckystem-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="Lucky Stem bouquet builder demo video"></video></div>
+      <div class="shot"><video class="demo" src="luckystem-demo.mp4" poster="luckystem-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="Lucky Stem bouquet builder demo video"></video></div>
       <div class="proj-body">
-        <span class="mo">Made for my girlfriend / Live</span>
+        <span class="mo">Client project / Live</span>
         <h4>Lucky Stem + 3D Bouquet Builder</h4>
-        <p>I made this for my girlfriend’s flower business, Lucky Stem, in San Luis Obispo and San Jose. Customers walk up to a 3D flower stand, tap a bucket, pick a color, and build their own bouquet stem by stem. Spin it around, shuffle through her designs, and send it to her as a request.</p>
+        <p>A 3D ordering experience for Lucky Stem, a flower business in San Luis Obispo and San Jose. Customers walk up to a 3D flower stand, tap a bucket, pick a color, and build their own bouquet stem by stem. They can spin it around, shuffle through ready-made designs, and send it in as a request.</p>
         <div class="pills"><span class="pill">three.js</span><span class="pill">3D / WebGL</span><span class="pill">JavaScript</span><span class="pill">Vercel</span></div>
         <div class="proj-links">
-          <button class="btn" type="button" data-builder>BUILD A BOUQUET HERE <span class="arr">✿</span></button>
-          <a class="btn ghost" href="https://luckystem.vercel.app" target="_blank" rel="noopener noreferrer">VISIT HER SITE <span class="arr">↗︎</span></a>
+          <button class="btn" type="button" data-builder="https://luckystem.vercel.app/stand/shop.html" data-builder-name="Lucky Stem / Build a bouquet">BUILD A BOUQUET HERE <span class="arr">✿</span></button>
+          <a class="btn ghost" href="https://luckystem.vercel.app" target="_blank" rel="noopener noreferrer">VISIT SITE <span class="arr">↗︎</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="proj reveal" id="taj">
+      <div class="shot"><video class="demo" src="taj-demo.mp4" poster="taj-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="TAJ 3D crown quiz demo video"></video></div>
+      <div class="proj-body">
+        <span class="mo">Client project / Live</span>
+        <h4>TAJ + 3D Crown Quiz</h4>
+        <p>An interactive product quiz for TAJ, an online shop whose TAJ Crown is a structured grip worn under a hijab to keep it in place. Shoppers pick their hair type, density, and head size, watch the crown go on in 3D, and get matched with the right one.</p>
+        <div class="pills"><span class="pill">three.js</span><span class="pill">3D / WebGL</span><span class="pill">Hair physics</span><span class="pill">Shopify</span></div>
+        <div class="proj-links">
+          <button class="btn" type="button" data-builder="taj-crown/index.html" data-builder-name="TAJ / Try the crown">TRY THE CROWN HERE <span class="arr">→</span></button>
+          <a class="btn ghost" href="https://www.mytaj.shop/pages/taj-quiz" target="_blank" rel="noopener noreferrer">VISIT SITE <span class="arr">↗︎</span></a>
         </div>
       </div>
     </article>
     <article class="proj reveal" id="harness">
-      <div class="shot"><video class="demo" src="harness-demo.mp4" data-start="2.6" poster="harness-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="Harness demo video"></video></div>
+      <div class="shot"><video class="demo" src="harness-demo.mp4" poster="harness-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="Harness demo video"></video></div>
       <div class="proj-body">
         <span class="mo">Open source / Runs on my Mac</span>
         <h4>Harness</h4>
@@ -1207,7 +1220,7 @@ footer a{text-decoration:none}
     <summary><span class="mo">More projects</span><span class="more-meta mo">Homeroom, WhenWorks</span><span class="plus" aria-hidden="true">+</span></summary>
   <div class="proj-grid single">
     <article class="proj" id="homeroom">
-      <div class="shot"><video class="demo" src="homeroom-demo.mp4" data-start="7.5" poster="homeroom-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="Homeroom demo video"></video></div>
+      <div class="shot"><video class="demo" src="homeroom-demo.mp4" poster="homeroom-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="Homeroom demo video"></video></div>
       <div class="proj-body">
         <span class="mo">Build Day #1 / Live</span>
         <h4>Homeroom</h4>
@@ -1221,7 +1234,7 @@ footer a{text-decoration:none}
       </div>
     </article>
     <article class="proj" id="whenworks">
-      <div class="shot"><video class="demo" src="whenworks-demo.mp4" data-start="6.8" poster="whenworks-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="WhenWorks demo video"></video></div>
+      <div class="shot"><video class="demo" src="whenworks-demo.mp4" poster="whenworks-demo-poster.jpg" muted loop playsinline controls preload="none" aria-label="WhenWorks demo video"></video></div>
       <div class="proj-body">
         <span class="mo">Side project / Live</span>
         <h4>WhenWorks</h4>
@@ -1324,13 +1337,13 @@ footer a{text-decoration:none}
 <footer><span>© 2026 Mason Di Leo</span><span class="foot-links"><a href="https://www.linkedin.com/in/masondileo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a><a href="https://github.com/dileomason-stack" target="_blank" rel="noopener noreferrer">GitHub ↗︎</a><a href="?intro">Replay intro ↺</a><button class="foot-term" type="button" aria-label="Open the terminal">&gt;_</button></span><span>Cal Poly SLO / Business + IS</span></footer>
 </main>
 
-<div class="builder-modal" id="builder" role="dialog" aria-modal="true" aria-label="Lucky Stem bouquet builder" hidden>
+<div class="builder-modal" id="builder" role="dialog" aria-modal="true" aria-label="3D demo" hidden>
   <div class="builder-box">
     <div class="builder-bar">
       <span class="mo">Lucky Stem / Build a bouquet</span>
-      <button class="builder-close" type="button" aria-label="Close the bouquet builder">&times;</button>
+      <button class="builder-close" type="button" aria-label="Close the 3D demo">&times;</button>
     </div>
-    <iframe title="Lucky Stem bouquet builder" allow="fullscreen"></iframe>
+    <iframe title="3D demo" allow="fullscreen"></iframe>
   </div>
 </div>
 
@@ -1604,31 +1617,25 @@ footer a{text-decoration:none}
   function revealVisible() { document.querySelectorAll('.reveal').forEach(el => revObs.observe(el)); }
   if (reduce) document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 
-  // Demo videos: play muted while on screen. The first time, skip the dark title card (data-start)
-  // so the app is what you see; later loops play the whole thing.
+  // Demo videos: play muted while on screen
   document.querySelectorAll('video.demo').forEach(v => {
-    let started = false;
     new IntersectionObserver(([en]) => {
-      if (en.isIntersecting && !reduce) {
-        v.preload = 'auto';
-        if (!started) {
-          started = true;
-          const skip = () => { if (v.currentTime < +v.dataset.start) v.currentTime = +v.dataset.start; };
-          v.readyState >= 1 ? skip() : v.addEventListener('loadedmetadata', skip, { once: true });
-        }
-        v.play().catch(() => {});
-      }
+      if (en.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); }
       else if (!en.isIntersecting) v.pause();
     }, { threshold: .4 }).observe(v);
   });
 
-  // Bouquet builder pop-up: Lucky Stem's live flower stand, loaded only when opened
+  // 3D pop-up: each data-builder button names the page to show, loaded only when opened
   const modal = document.getElementById('builder');
   const frame = modal.querySelector('iframe');
-  let opener = null;
+  let opener = null, clearing = 0;
   function openBuilder(e) {
     opener = e.currentTarget;
-    frame.src = 'https://luckystem.vercel.app/stand/shop.html';
+    clearTimeout(clearing);
+    frame.src = opener.dataset.builder;
+    frame.title = opener.dataset.builderName;
+    modal.setAttribute('aria-label', opener.dataset.builderName);
+    modal.querySelector('.builder-bar .mo').textContent = opener.dataset.builderName;
     modal.hidden = false;
     document.documentElement.classList.add('builder-is-open');
     requestAnimationFrame(() => modal.classList.add('open'));
@@ -1637,7 +1644,7 @@ footer a{text-decoration:none}
   function closeBuilder() {
     modal.classList.remove('open');
     document.documentElement.classList.remove('builder-is-open');
-    setTimeout(() => { modal.hidden = true; frame.src = 'about:blank'; }, reduce ? 0 : 300);
+    clearing = setTimeout(() => { modal.hidden = true; frame.src = 'about:blank'; }, reduce ? 0 : 300);
     if (opener) opener.focus();
   }
   document.querySelectorAll('[data-builder]').forEach(b => b.addEventListener('click', openBuilder));

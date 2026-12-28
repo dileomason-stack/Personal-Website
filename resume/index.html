@@ -21,16 +21,16 @@ body{margin:0;font-family:Manrope,system-ui,sans-serif;color:#151513}
 .bar .print{border:1px solid #c6c0b3}
 .bar a:focus-visible,.bar button:focus-visible{outline:2px solid #d4471f;outline-offset:3px}
 /* The page: the same classic layout as the original document */
-.page{width:8.5in;min-height:11in;margin:8px auto 40px;padding:.4in .5in .3in;background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .08),0 20px 50px -24px rgb(0 0 0 / .35);
-  font:10.5pt/1.2 "Times New Roman",Times,serif;color:#000}
+.page{width:8.5in;min-height:11in;margin:8px auto 40px;padding:.6in .8in .4in;background:#fff;box-shadow:0 1px 2px rgb(0 0 0 / .08),0 20px 50px -24px rgb(0 0 0 / .35);
+  font:11pt/1.24 "Times New Roman",Times,serif;color:#000}
 h1{margin:0 0 6pt;text-align:center;font-size:23pt;font-weight:700;line-height:1.1}
-.info{margin:0 0 10pt;text-align:center;font-size:10.5pt}
+.info{margin:0 0 10pt;text-align:center;font-size:11pt}
 .info span+span:before{content:"|";margin:0 .45em;font-weight:700}
 .info a{color:inherit;text-decoration:none}
-h2{margin:7pt 0 2pt;padding-bottom:1pt;border-bottom:1px solid #000;font-size:10.5pt;font-weight:700;text-transform:uppercase}
+h2{margin:11pt 0 3pt;padding-bottom:1pt;border-bottom:1px solid #000;font-size:11pt;font-weight:700;text-transform:uppercase}
 h2 span{text-transform:none;font-weight:400}
 .row{display:flex;justify-content:space-between;gap:12pt}
-.org{font-weight:700;margin-top:3pt}
+.org{font-weight:700;margin-top:6pt}
 h2+.org,h2+.row{margin-top:1pt}
 h2+.tight{margin-top:2pt}
 .role{font-style:italic}
@@ -62,37 +62,44 @@ p{margin:0}
 </nav>
 <main class="page" id="resume">
   <h1>Mason Di Leo</h1>
-  <p class="info"><span>Los Altos, CA</span><span><a href="mailto:dileomason@gmail.com">dileomason@gmail.com</a></span><span><a href="https://www.linkedin.com/in/masondileo/">linkedin.com/in/masondileo</a></span><span><a href="https://dileomason-stack.github.io/Personal-Website/">dileomason-stack.github.io/Personal-Website</a></span></p>
+  <p class="info"><span>Los Altos, CA</span><span><a href="mailto:dileomason@gmail.com">dileomason@gmail.com</a></span><span><a href="https://www.linkedin.com/in/masondileo/">linkedin.com/in/masondileo</a></span><span><a href="https://github.com/dileomason-stack">github.com/dileomason-stack</a></span></p>
 
   <h2>Education <span>- Junior</span></h2>
   <div class="row"><b>California Polytechnic State University – Orfalea College of Business</b><span>San Luis Obispo, CA</span></div>
-  <div class="row"><i>Bachelor of Science in Business Administration, Information Systems</i><b>Expected Graduation: 2028</b></div>
+  <div class="row"><i>Bachelor of Science in Business Administration, Information Systems</i><b>Expected: May 2028</b></div>
   <ul>
-    <li><b>Relevant Coursework:</b> Business Law, Statistics, Financial + Managerial Accounting</li>
     <li><b>Cumulative GPA:</b> 3.89 <b>|</b> <b>Major GPA:</b> 4.0</li>
   </ul>
-  <p class="gap"><b>London School of Economics (Summer Course) –</b> AI in Business: Machine Learning + Data Strategy</p>
+  <p><b>London School of Economics (Summer Course) –</b> AI in Business: Machine Learning + Data Strategy</p>
+
+  <h2>Projects</h2>
+  <p class="org">Hold This Thought</p>
+  <div class="row"><span class="role">Founder &amp; iOS Developer</span><span>Aug 2026 – Present</span></div>
+  <ul>
+    <li>Built a native iOS reminders app in Swift with Claude Code and Codex that turns spoken or typed thoughts into time, location, and calendar-based reminders; live on the App Store with 150 downloads</li>
+    <li>Shipped multiple App Store updates after testing each build on a real iPhone, running automated tests on the reminder parser, and fixing bugs reported by TestFlight beta testers</li>
+    <li>Trained an Apple Create ML text classifier on opt-in, anonymized user data to improve reminder parsing, reaching 87% accuracy</li>
+  </ul>
+  <p class="org">Harness (Local AI Agent Control Center)</p>
+  <div class="row"><span class="role">Open-Source Project</span><span>Nov 2026 – Present</span></div>
+  <ul>
+    <li>Built and open-sourced an app that runs AI coding agents on my projects and logs every run to a live dashboard; wrote a setup guide so others can build their own</li>
+    <li>Automated routine checks on a schedule, including daily project reviews, backups, and weekly cleanup of a searchable AI knowledge base</li>
+    <li>Piloted AI-assisted troubleshooting: agents fix bugs on a separate Git branch and merge only after tests pass; private data stays on my computer through a local AI model</li>
+  </ul>
 
   <h2>Professional Experience</h2>
-  <p class="org">Hold This Thought</p>
-  <div class="row"><span class="role">Founder &amp; iOS Developer</span><span>August 2026 – Present</span></div>
-  <ul>
-    <li>Built and launched a native iOS app in Swift that turns spoken or typed thoughts into reminders; live on the App Store</li>
-    <li>Wrote a reader for phrases like “every weekday at 9” or “next time I’m at Costco,” verified by 818 automated tests</li>
-    <li>Shipped widgets, Action Button capture, location reminders, and shared lists for friends and groups through iCloud</li>
-  </ul>
   <p class="org">California Polytechnic State University</p>
   <div class="row"><span class="role">Instructional Student Assistant - Statistics</span><span>Jan 2026 – Present</span></div>
   <ul>
-    <li>Tutor 80+ students by explaining statistical concepts and guiding problem-solving</li>
-    <li>Guided students' learning by grading 6 weekly assignments, labs, and quizzes</li>
-    <li>Provided academic support by hosting weekly office hours</li>
+    <li>Explained statistical concepts in plain language and guided problem-solving for 80+ students</li>
+    <li>Graded weekly assignments, labs, and quizzes, and hosted weekly office hours</li>
   </ul>
   <p class="org">Shockproof Training</p>
   <div class="row"><span class="role">Product Innovation Intern</span><span>Jun 2025 – Sep 2025</span></div>
   <ul>
-    <li>Collaborated directly with CEO to modernize and relaunch digital compliance training module</li>
-    <li>Redesigned 2 product training modules with brand new features and user interface</li>
+    <li>Collaborated directly with CEO to modernize and relaunch a digital compliance training module</li>
+    <li>Redesigned 2 product training modules with new features and a new user interface</li>
     <li>Developed and presented a product pitch to the company board on AI integration</li>
   </ul>
   <p class="org">NBA.Downtown (Social Media Brand)</p>
@@ -100,39 +107,11 @@ p{margin:0}
   <ul>
     <li>Grew Instagram following from 35K to 160K by optimizing a niche content strategy</li>
     <li>Secured sponsorships with companies including DraftKings and UFC through targeted outreach</li>
-    <li>Created an engaging environment with graphics and statistics featured in 10 + posts per week</li>
-  </ul>
-  <p class="org">Mason’s Pool Cleaning</p>
-  <div class="row"><span class="role">Founder and Service Technician</span><span>Jun 2022 – Sep 2025</span></div>
-  <ul>
-    <li>Repaired and maintained complex swimming pool and water feature systems</li>
-    <li>Generated and delivered comprehensive monthly invoices for clients</li>
+    <li>Produced statistics and graphics for 10+ posts per week</li>
   </ul>
 
-  <h2>Projects</h2>
-  <p class="org">Homeroom <span class="url">(thehomeroom.vercel.app)</span></p>
-  <div class="row"><span class="role">Creator · React, Vite, Vercel</span><span>Sep 2026</span></div>
-  <ul>
-    <li>Built a student dashboard with Canvas, Google Calendar, Spotify, Gmail, to-dos, and AI quick-ask on one screen</li>
-    <li>Designed and shipped it in four days for Cal Poly Vibe Coding’s Build Day #1 using AI coding tools</li>
-    <li>Added Google and Microsoft sign-in so dashboards sync across devices; live and free to use</li>
-  </ul>
-  <p class="org">WhenWorks <span class="url">(usewhenworks.vercel.app)</span></p>
-  <div class="row"><span class="role">Creator · Next.js, TypeScript, Gemini AI, Postgres</span><span>Oct 2026</span></div>
-  <ul>
-    <li>Built a group scheduler: everyone uploads a schedule screenshot, AI reads it, and shared free times light up</li>
-    <li>Added voting and one-tap calendar invites for Google, Apple, and Outlook, with Google Meet links</li>
-    <li>Private by default: no accounts, screenshots are never stored, and event names stay hidden</li>
-  </ul>
-
-  <h2>Leadership + Skills &amp; Interests</h2>
-  <p class="org">AVID Tutoring Program</p>
-  <div class="row"><span class="role">Peer Tutor</span><span>Aug 2023 – Jun 2025</span></div>
-  <ul>
-    <li>Provided academic support in math, science, English, and foreign language to 30 students</li>
-    <li>Led large group and one-on-one sessions to build understanding and confidence</li>
-  </ul>
-  <p class="gap"><b>Skills:</b> Canva, Microsoft Office Suite, PowerPoint, Excel, SQL, Vibe Coding, Tableau</p>
+  <h2>Skills &amp; Interests</h2>
+  <p><b>Skills:</b> SQL, Swift, Git, Claude Code, Codex, Create ML, Ollama, Tableau, Excel (pivot tables, XLOOKUP), Microsoft Office Suite</p>
   <p><b>Interests:</b> Weightlifting, Baseball (San Francisco Giants), Cars (1960s Ford GT40)</p>
 </main>
 <script data-goatcounter="https://masondileo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
